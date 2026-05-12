@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="panel">
+    <div class="panel-header">
+        <h1>Attendance Records</h1>
+        <p>All your submitted attendance entries are listed below.</p>
+    </div>
+    <div class="actions-row">
+        <a class="button" href="{% url 'attendance_new' %}">Add New Record</a>
+        <a class="button button-secondary" href="{% url 'dashboard' %}">Back to Dashboard</a>
+    </div>
+    {% if records %}
+        <table class="full-width-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Note</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                    <tr>
+                        <td>{{ record.date }}</td>
+                        <td>{{ record.get_status_display }}</td>
+                        <td>{{ record.check_in_time|default:'—' }}</td>
+                        <td>{{ record.check_out_time|default:'—' }}</td>
+                        <td>{{ record.note|default:'No note' }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty-state">You have not added any attendance records yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<section class="hero-card">
+    <div>
+        <h1>Attendance Tracking for Teams and Individuals</h1>
+        <p>Record attendance quickly, review daily trends, and manage your schedule with a clean, responsive dashboard.</p>
+        {% if user.is_authenticated %}
+            <a class="button" href="{% url 'dashboard' %}">Go to Dashboard</a>
+        {% else %}
+            <a class="button" href="{% url 'login' %}">Login</a>
+            <a class="button button-secondary" href="{% url 'register' %}">Create Account</a>
+        {% endif %}
+    </div>
+</section>
+<section class="feature-grid">
+    <article>
+        <h2>Secure Authentication</h2>
+        <p>Login and register with secure password validation and session-based authentication.</p>
+    </article>
+    <article>
+        <h2>Attendance Records</h2>
+        <p>Add attendance entries with date, status, check-in/out times, and optional notes.</p>
+    </article>
+    <article>
+        <h2>Responsive Design</h2>
+        <p>The interface is fully responsive and works well on desktops, tablets, and mobile phones.</p>
+    </article>
+</section>
+{% endblock %}
